@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investment Portfolio Diversification Optimizer | Python & Dynamic Programming</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Chart.js CDN for Financial Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Top Global Header -->
+  <header class="app-header">
+    <div class="brand-wrapper">
+      <div class="brand-logo">DP</div>
+      <div class="brand-text">
+        <h1>Investment Portfolio Diversification Optimizer</h1>
+        <p>Dynamic Programming • Modern Portfolio Theory • Multi-Asset Risk Management</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="engine-pill" id="engine-status-pill">
+        <span class="status-dot"></span>
+        <span id="engine-status-text">Python Engine Connected</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Top Navigation Bar -->
+  <nav class="top-nav-bar">
+    <button class="nav-tab-btn active" data-tab="tab-home">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home & Overview
+    </button>
+    <button class="nav-tab-btn" data-tab="tab-optimizer">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Portfolio Optimizer
+    </button>
+    <button class="nav-tab-btn" data-tab="tab-historical">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Historical Dataset & Stats
+    </button>
+    <button class="nav-tab-btn" data-tab="tab-frontier">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      Efficient Frontier & Monte Carlo
+    </button>
+    <button class="nav-tab-btn" data-tab="tab-dp-matrix">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+      DP Memoization Inspector
+    </button>
+    <button class="nav-tab-btn" data-tab="tab-backtest">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      10-Year Backtest Engine
+    </button>
+    <button class="nav-tab-btn" data-tab="tab-education">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Quant Sandbox & Quiz
+    </button>
+  </nav>
+
+  <!-- Global Tooltip Popover -->
+  <div id="global-tooltip" style="display:none; position:fixed; z-index:999; background:#0f172a; color:#fff; padding:6px 10px; border-radius:6px; font-size:12px; pointer-events:none;"></div>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- ==================================================================== -->
+    <!-- TAB 1: HOME & OVERVIEW (Landing Page Requirement)                    -->
+    <!-- ==================================================================== -->
+    <section class="tab-content-pane active" id="tab-home">
+      
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <span class="hero-badge">Academic Quantitative Finance Project</span>
+        <h2 class="hero-title">Investment Portfolio Diversification Optimizer</h2>
+        <p class="hero-desc">
+          A full-stack quantitative financial modeling system engineered with <strong>Dynamic Programming (Bellman's Principle of Optimality)</strong> and <strong>Object-Oriented Programming (OOP)</strong>. Intelligently allocates a fixed investment budget across <strong>Equity</strong>, <strong>Debt</strong>, and <strong>Gold</strong> to maximize expected returns while adhering strictly to your custom risk tolerance and constraints.
+        </p>
+        
+        <button class="hero-cta-btn" id="btn-hero-optimize">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Optimize My Portfolio
+        </button>
+
+        <!-- Quick Portfolio Metrics Preview -->
+        <div class="home-kpi-grid">
+          <div class="home-kpi-card">
+            <div class="home-kpi-label">Total Investment Budget</div>
+            <div class="home-kpi-val" id="home-kpi-budget">₹5,00,000</div>
+            <div class="home-kpi-sub">Total capital to allocate</div>
+          </div>
+          <div class="home-kpi-card">
+            <div class="home-kpi-label">Expected Annual Return</div>
+            <div class="home-kpi-val" style="color: var(--color-green);" id="home-kpi-return">13.09%</div>
+            <div class="home-kpi-sub">Weighted mean asset returns</div>
+          </div>
+          <div class="home-kpi-card">
+            <div class="home-kpi-label">Estimated Portfolio Risk</div>
+            <div class="home-kpi-val" style="color: #d97706;" id="home-kpi-risk">8.81%</div>
+            <div class="home-kpi-sub">Annualized standard deviation</div>
+          </div>
+          <div class="home-kpi-card">
+            <div class="home-kpi-label">Sharpe Ratio</div>
+            <div class="home-kpi-val" style="color: var(--color-blue);" id="home-kpi-sharpe">1.08</div>
+            <div class="home-kpi-sub">Risk-free rate Rf = 3.5%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explaining How Portfolio Diversification Works -->
+      <div class="white-card">
+        <div class="card-header-bar">
+          <div>
+            <h3 class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-blue)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              How Portfolio Diversification Works: The "Only Free Lunch" in Finance
+            </h3>
+            <p class="card-subtitle">Why holding non-correlated asset classes drastically reduces total risk without sacrificing expected return.</p>
+          </div>
+        </div>
+
+        <div class="explainer-grid">
+          <!-- Pillar 1 -->
+          <div class="explainer-card">
+            <div class="explainer-icon-badge" style="background: var(--color-blue-bg); color: var(--color-blue);">📈</div>
+            <h3>1. The Three Asset Pillars</h3>
+            <p>
+              Different asset classes react differently to market cycles:
+              <br><br>
+              • <strong>Equity (Stocks)</strong>: Drives long-term wealth compounding and outpaces inflation, but experiences market drawdowns.
+              <br>• <strong>Debt (Bonds)</strong>: Pays regular fixed coupon interest and preserves principal at maturity, dampening equity shocks.
+              <br>• <strong>Gold (Precious Metals)</strong>: Functions as an uncorrelated safe haven and crisis hedge during geopolitical instability or stagflation.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="explainer-card">
+            <div class="explainer-icon-badge" style="background: var(--color-green-bg); color: var(--color-green);">🛡️</div>
+            <h3>2. The Decorrelation Free Lunch</h3>
+            <p>
+              Nobel laureate Harry Markowitz proved that when assets have imperfect correlation (\(\rho_{ij} < 1\)), the portfolio variance is strictly <em>less</em> than the weighted sum of individual variances:
+            </p>
+            <span class="math-pill">σ_p = √( Σ w_i² σ_i² + 2 Σ w_i w_j Cov(i, j) )</span>
+            <p style="margin-top: 10px;">
+              Because Equity and Gold share near-zero correlation (\(\rho \approx +0.04\)), combining them eliminates volatile swings while capturing the blended growth of both!
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="explainer-card">
+            <div class="explainer-icon-badge" style="background: var(--color-gold-bg); color: var(--color-gold);">🧮</div>
+            <h3>3. Dynamic Programming Allocation</h3>
+            <p>
+              Instead of evaluating millions of random allocations, Dynamic Programming quantizes the total capital budget \(B\) into discrete unit steps (e.g. ₹1,000 steps) and solves subproblems recursively:
+            </p>
+            <span class="math-pill">V(i, b) = max { U(x_i) + V(i-1, b - x_i) }</span>
+            <p style="margin-top: 10px;">
+              By memorizing intermediate solutions in a 2D state matrix \(DP[i][b]\), the optimizer guarantees the global optimal asset distribution in polynomial time \(\mathcal{O}(N \cdot M^2)\).
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- TAB 2: PORTFOLIO OPTIMIZER DASHBOARD                                 -->
+    <!-- ==================================================================== -->
+    <section class="tab-content-pane" id="tab-optimizer">
+      
+      <!-- KPI Metric Cards Banner -->
+      <div class="metrics-banner">
+        <!-- Expected Return -->
+        <div class="kpi-card" style="--card-accent: var(--color-blue);">
+          <div class="kpi-label">
+            <span>Expected Return E[R_p]</span>
+            <span class="kpi-badge">Annualized</span>
+          </div>
+          <div class="kpi-value" id="kpi-return" style="color: var(--color-blue);">--%</div>
+          <div class="kpi-sub">Weighted mean annual return</div>
+        </div>
+
+        <!-- Portfolio Risk -->
+        <div class="kpi-card" style="--card-accent: #d97706;">
+          <div class="kpi-label">
+            <span>Portfolio Risk (σ_p)</span>
+            <span class="kpi-badge">Annual Std Dev</span>
+          </div>
+          <div class="kpi-value" id="kpi-volatility" style="color: #d97706;">--%</div>
+          <div class="kpi-sub">Covariance-adjusted risk</div>
+        </div>
+
+        <!-- Sharpe Ratio -->
+        <div class="kpi-card" style="--card-accent: var(--color-green);">
+          <div class="kpi-label">
+            <span>Sharpe Ratio</span>
+            <span class="kpi-badge">Rf = 3.5%</span>
+          </div>
+          <div class="kpi-value" id="kpi-sharpe" style="color: var(--color-green);">--</div>
+          <div class="kpi-sub">Excess return per unit of risk</div>
+        </div>
+
+        <!-- Diversification Bonus -->
+        <div class="kpi-card" style="--card-accent: #8b5cf6;">
+          <div class="kpi-label">
+            <span>Diversification Bonus</span>
+            <span class="kpi-badge">Free Lunch</span>
+          </div>
+          <div class="kpi-value" id="kpi-diversification" style="color: #7c3aed;">--%</div>
+          <div class="kpi-sub">Risk eliminated via decorrelation</div>
+        </div>
+
+        <!-- 95% Value at Risk -->
+        <div class="kpi-card" style="--card-accent: var(--color-rose);">
+          <div class="kpi-label">
+            <span>Value at Risk (95%)</span>
+            <span class="kpi-badge">1-Yr Horizon</span>
+          </div>
+          <div class="kpi-value" id="kpi-var" style="color: var(--color-rose);">₹--</div>
+          <div class="kpi-sub">Max expected loss at 95% confidence</div>
+        </div>
+
+        <!-- 10-Yr Wealth Projection -->
+        <div class="kpi-card" style="--card-accent: #0284c7;">
+          <div class="kpi-label">
+            <span>10-Yr Wealth Projection</span>
+            <span class="kpi-badge">Compounded</span>
+          </div>
+          <div class="kpi-value" id="kpi-proj-wealth" style="color: #0284c7;">₹--</div>
+          <div class="kpi-sub">Expected compounded growth</div>
+        </div>
+      </div>
+
+      <!-- Dashboard Workspace Grid: Input Form + Output Results -->
+      <div class="workspace-grid">
+
+        <!-- LEFT PANEL: INVESTMENT INPUT FORM (Requirement 3: Inputs A - G) -->
+        <div class="form-panel">
+          <div class="card-header-bar" style="margin-bottom: 16px;">
+            <h3 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-blue)" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              Investment Input Parameters
+            </h3>
+          </div>
+
+          <!-- Validation Error / Notice Banner -->
+          <div id="validation-banner" class="validation-banner"></div>
+
+          <!-- Input A: Total Investment Budget in Indian Rupees (₹) -->
+          <div class="form-group">
+            <div class="form-label-bar">
+              <span>A. Total Investment Budget (₹)</span>
+              <span class="form-badge-pill" id="budget-badge">₹5,00,000</span>
+            </div>
+            <input type="number" class="styled-input" id="budget-input" min="10000" max="10000000" step="5000" value="500000">
+            <input type="range" class="styled-slider" id="budget-slider" min="50000" max="5000000" step="25000" value="500000">
+            
+            <!-- Quick Preset Budget Buttons -->
+            <div class="pill-button-grid">
+              <button class="preset-btn" data-budget="100000">₹1 Lakh</button>
+              <button class="preset-btn active" data-budget="500000">₹5 Lakhs</button>
+              <button class="preset-btn" data-budget="1000000">₹10 Lakhs</button>
+              <button class="preset-btn" data-budget="2500000">₹25 Lakhs</button>
+              <button class="preset-btn" data-budget="5000000">₹50 Lakhs</button>
+            </div>
+          </div>
+
+          <!-- Input F: Minimum Investment Allocation Unit (e.g. ₹1,000) -->
+          <div class="form-group">
+            <div class="form-label-bar">
+              <span>F. Minimum Allocation Unit</span>
+              <span class="form-badge-pill" id="unit-badge">₹5,000</span>
+            </div>
+            <select class="styled-input" id="unit-step-select">
+              <option value="1000">₹1,000 (Fine Resolution)</option>
+              <option value="2500">₹2,500</option>
+              <option value="5000" selected>₹5,000 (Standard ₹ Unit)</option>
+              <option value="10000">₹10,000</option>
+              <option value="25000">₹25,000 (Fast Block Allocation)</option>
+            </select>
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">
+              Capital is quantized into discrete units of this size for Dynamic Programming.
+            </div>
+          </div>
+
+          <!-- Input E: Maximum Acceptable Portfolio Risk & Tolerance -->
+          <div class="form-group">
+            <div class="form-label-bar">
+              <span>E. Risk Tolerance Profile</span>
+              <span class="form-badge-pill" id="risk-badge">5.0</span>
+            </div>
+            <input type="range" class="styled-slider" id="risk-slider" min="1.0" max="10.0" step="0.5" value="5.0">
+            <div style="font-size: 11.5px; color: var(--color-blue-dark); font-weight:600; margin-top: 2px;" id="risk-profile-label">
+              Balanced (Optimal Sharpe Maximization)
+            </div>
+
+            <!-- Quick Risk Presets -->
+            <div class="pill-button-grid" style="margin-top: 8px;">
+              <button class="preset-btn risk-preset" data-risk="2.0">Conservative (2.0)</button>
+              <button class="preset-btn risk-preset active" data-risk="5.0">Balanced (5.0)</button>
+              <button class="preset-btn risk-preset" data-risk="8.5">Aggressive (8.5)</button>
+            </div>
+          </div>
+
+          <!-- Optional Maximum Acceptable Risk Ceiling -->
+          <div class="form-group">
+            <div class="form-label-bar">
+              <span>Max Acceptable Risk Ceiling (%)</span>
+              <span style="font-size: 11px; color: var(--text-muted);">Optional Constraint</span>
+            </div>
+            <input type="number" class="styled-input" id="max-risk-input" placeholder="e.g. 12.0 (leave blank for unconstrained)" step="0.5" min="3.0" max="30.0">
+          </div>
+
+          <!-- Universe Mode (3 vs 6 assets) -->
+          <div class="form-group">
+            <div class="form-label-bar">
+              <span>B. Asset Categories</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <button class="preset-btn universe-mode-btn active" data-mode="3-asset">Core (Equity, Debt, Gold)</button>
+              <button class="preset-btn universe-mode-btn" data-mode="6-asset">Granular (6 Sub-Assets)</button>
+            </div>
+          </div>
+
+          <!-- Inputs C, D, G: Asset Returns, Volatilities, & Min/Max Constraints -->
+          <div class="form-group">
+            <div class="form-label-bar">
+              <span>C, D, G. Asset Parameters & Bounds</span>
+              <button id="btn-reset-historical" style="background:none; border:none; color:var(--color-blue); font-size:11px; cursor:pointer; font-weight:600;">
+                ↺ Reset from CSV
+              </button>
+            </div>
+
+            <table class="param-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Exp Return %</th>
+                  <th>Risk (Vol) %</th>
+                  <th>Min %</th>
+                  <th>Max %</th>
+                </tr>
+              </thead>
+              <tbody id="param-table-body">
+                <!-- Dynamically populated parameters for Equity, Debt, Gold -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Run Optimization Button -->
+          <button class="btn-optimize-main" id="btn-run-optimization">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span id="btn-opt-text">Compute Optimal Allocation</span>
+          </button>
+        </div>
+
+        <!-- RIGHT PANEL: OPTIMIZATION OUTPUTS & ALLOCATION BREAKDOWN -->
+        <div>
+          
+          <!-- Asset Allocation Donut Chart & Breakdown -->
+          <div class="white-card">
+            <div class="card-header-bar">
+              <div>
+                <h3 class="card-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-green)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10h-10z"/></svg>
+                  Optimal Capital Allocation Breakdown
+                </h3>
+                <p class="card-subtitle">Dynamic Programming solution allocating ₹ across asset categories.</p>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: center;">
+              <!-- Chart.js Donut Canvas -->
+              <div class="donut-chart-box">
+                <canvas id="canvas-donut" style="max-height: 280px;"></canvas>
+              </div>
+
+              <!-- Allocation Table -->
+              <div style="overflow-x: auto;">
+                <table class="styled-table">
+                  <thead>
+                    <tr>
+                      <th>Asset</th>
+                      <th>Category</th>
+                      <th>Optimal Weight</th>
+                      <th>Capital Allocated (₹)</th>
+                      <th>Exp Return</th>
+                      <th>Volatility</th>
+                    </tr>
+                  </thead>
+                  <tbody id="allocation-table-body">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Strategic Allocation Takeaways Card -->
+          <div class="white-card">
+            <div class="card-header-bar">
+              <h3 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-blue)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Mathematical Rationalization of Optimal Portfolio
+              </h3>
+            </div>
+            <div id="allocation-rationalization" style="font-size: 13.5px; color: var(--text-dark); line-height: 1.6;">
+              <!-- Populated dynamically based on risk tolerance and allocation -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- TAB 3: HISTORICAL DATASET & MANAGEMENT (Requirement 4)               -->
+    <!-- ==================================================================== -->
+    <section class="tab-content-pane" id="tab-historical">
+      
+      <!-- Notice / Disclaimer Card -->
+      <div class="white-card" style="border-left: 4px solid var(--color-blue);">
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+          <div style="font-size: 24px;">📊</div>
+          <div>
+            <h4 style="font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px;">
+              Historical Market Return Dataset (2014 – 2024)
+            </h4>
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+              <strong>Data Source Notice:</strong> This demonstration dataset is calibrated to 11 years of multi-asset market indices (Equity: Broad Market Total Return, Debt: 10-Year Sovereign G-Sec, Gold: LBMA / Domestic Bullion INR). Clearly labeled as illustrative for college educational simulation. Real historical time series can be added directly via <code>data/historical_returns.csv</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistical Summary Metrics -->
+      <div class="metrics-banner" id="historical-stats-banner">
+        <!-- Injected dynamically: Equity Mean, Vol, Debt Mean, Vol, Gold Mean, Vol -->
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+        <!-- Left: Raw CSV Historical Return Table -->
+        <div class="white-card">
+          <div class="card-header-bar">
+            <h3 class="card-title">11-Year Annual Return Time Series (%)</h3>
+          </div>
+          <div style="overflow-x: auto; max-height: 380px;">
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Equity (Stocks) %</th>
+                  <th>Debt (Bonds) %</th>
+                  <th>Gold (Precious Metal) %</th>
+                </tr>
+              </thead>
+              <tbody id="historical-data-table-body">
+                <!-- Injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Empirical Correlation & Covariance Matrix -->
+        <div class="white-card">
+          <div class="card-header-bar">
+            <h3 class="card-title">Empirical Correlation Matrix (ρ_ij)</h3>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="styled-table" style="text-align: center;">
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th>Equity</th>
+                  <th>Debt</th>
+                  <th>Gold</th>
+                </tr>
+              </thead>
+              <tbody id="corr-matrix-table-body">
+                <!-- Injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 14px;">
+            Notice the near-zero correlation between <strong>Equity and Gold (ρ = +0.04)</strong>. This low covariance creates the diversification effect that dampens portfolio volatility without penalizing expected returns.
+          </p>
+
+          <!-- Historical Returns Bar Chart with Chart.js -->
+          <div style="margin-top: 20px;">
+            <h4 style="font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px;">
+              Annual Return Distributions
+            </h4>
+            <div style="height: 220px;">
+              <canvas id="canvas-historical-bar"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- TAB 4: MARKOWITZ EFFICIENT FRONTIER & MONTE CARLO                    -->
+    <!-- ==================================================================== -->
+    <section class="tab-content-pane" id="tab-frontier">
+      <div class="white-card">
+        <div class="card-header-bar">
+          <div>
+            <h3 class="card-title">Markowitz Efficient Frontier & Feasible Monte Carlo Cloud</h3>
+            <p class="card-subtitle">
+              Visualizes 2,000+ randomized portfolios alongside the continuous Markowitz Pareto optimal curve and the Dynamic Programming optimal portfolio.
+            </p>
+          </div>
+        </div>
+        <div class="chart-container-box">
+          <canvas id="canvas-frontier"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- TAB 5: DYNAMIC PROGRAMMING MEMOIZATION INSPECTOR (Requirement 6)     -->
+    <!-- ==================================================================== -->
+    <section class="tab-content-pane" id="tab-dp-matrix">
+      <div class="white-card">
+        <div class="card-header-bar">
+          <div>
+            <h3 class="card-title">Dynamic Programming 2D Memoization Table & Backtrack Path</h3>
+            <p class="card-subtitle">
+              Inspect Bellman's subproblem states \(DP[i][b] = \max_x [ U(x) + DP[i-1][b-x] ]\). Amber cells indicate the backtracking decision path.
+            </p>
+          </div>
+        </div>
+
+        <!-- Backtracking Decision Steps Timeline -->
+        <div style="margin-bottom: 20px;">
+          <h4 style="font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px;">
+            Optimal Backtracking Decision Trace:
+          </h4>
+          <div id="dp-trace-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <h4 style="font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px;">
+          Discretized State Matrix Grid:
+        </h4>
+        <div class="dp-table-scroll" id="dp-grid-container">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- TAB 6: 10-YEAR HISTORICAL BACKTEST ENGINE                            -->
+    <!-- ==================================================================== -->
+    <section class="tab-content-pane" id="tab-backtest">
+      <div class="white-card">
+        <div class="card-header-bar">
+          <div>
+            <h3 class="card-title">10-Year Cumulative Compounding Wealth Trajectory (2015 – 2024)</h3>
+            <p class="card-subtitle">
+              Simulates annual portfolio rebalancing using empirical returns comparing DP Optimal vs. 60/40 Classic vs. 100% Equity vs. Equal Weight.
+            </p>
+          </div>
+        </div>
+
+        <div class="chart-container-box">
+          <canvas id="canvas-backtest"></canvas>
+        </div>
+
+        <!-- Backtest Performance Comparison Table -->
+        <div style="margin-top: 24px; overflow-x: auto;">
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>Investment Strategy</th>
+                <th>Final Wealth (₹)</th>
+                <th>Total Return %</th>
+                <th>CAGR %</th>
+                <th>Max Drawdown %</th>
+                <th>Realized Volatility %</th>
+                <th>Realized Sharpe</th>
+              </tr>
+            </thead>
+            <tbody id="backtest-table-body">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- TAB 7: STUDENT QUANT SANDBOX & QUIZ                                  -->
+    <!-- ==================================================================== -->
+    <section class="tab-content-pane" id="tab-education">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+        
+        <!-- Lab: The Free Lunch of Decorrelation -->
+        <div class="white-card">
+          <div class="card-header-bar">
+            <h3 class="card-title">
+              <span style="color: var(--color-green);">🧪</span>
+              The "Free Lunch" Decorrelation Lab
+            </h3>
+          </div>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+            Slide the Equity-Gold correlation coefficient (\(\rho\)) from -1.0 to +1.0 and observe how decorrelation dramatically eliminates volatility without sacrificing expected return!
+          </p>
+
+          <div class="form-group">
+            <div class="form-label-bar">
+              <span>Equity-Gold Correlation (ρ)</span>
+              <span class="form-badge-pill" id="edu-corr-val">+0.04</span>
+            </div>
+            <input type="range" class="styled-slider" id="edu-corr-slider" min="-1.0" max="1.0" step="0.05" value="0.04">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: var(--bg-card-alt); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-card);">
+            <div>
+              <div style="font-size: 11.5px; color: var(--text-muted);">Combined Portfolio Risk</div>
+              <div style="font-size: 22px; font-weight: 800; color: #d97706; font-family: var(--font-mono);" id="edu-port-vol">11.02%</div>
+            </div>
+            <div>
+              <div style="font-size: 11.5px; color: var(--text-muted);">Free Lunch Risk Eliminated</div>
+              <div style="font-size: 22px; font-weight: 800; color: var(--color-green); font-family: var(--font-mono);" id="edu-risk-eliminated">28.9%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Concept: Bellman Equation Breakdown -->
+        <div class="white-card">
+          <div class="card-header-bar">
+            <h3 class="card-title">
+              <span style="color: var(--color-blue);">📐</span>
+              Bellman's Principle of Optimality
+            </h3>
+          </div>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+            Why does Dynamic Programming outperform naive combinatorial brute-force allocation?
+          </p>
+          <div style="background: var(--bg-card-alt); border: 1px solid var(--border-card); padding: 12px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 12px; color: var(--color-blue-dark); line-height: 1.6;">
+            V(i, b) = max_{0 ≤ x_i ≤ b} { U(x_i) + V(i-1, b - x_i) }<br>
+            subject to: min_w_i ≤ x_i / M ≤ max_w_i
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 12px; line-height: 1.5;">
+            An optimal policy has the property that whatever the initial state and initial decision are, the remaining decisions must constitute an optimal policy with regard to the state resulting from the first decision.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Interactive Knowledge Assessment Quiz -->
+      <div class="white-card" style="margin-top: 24px;">
+        <div class="card-header-bar">
+          <h3 class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-blue)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Interactive Student Quant Quiz
+          </h3>
+          <span style="font-size: 12px; color: var(--text-muted);">Test your understanding of Modern Portfolio Theory & DP</span>
+        </div>
+        <div id="quiz-container">
+          <!-- Populated dynamically by educational.js -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/engine-client.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/educational.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Investment Portfolio Diversification Optimizer
+# Historical Annual Asset Returns Dataset (2014 - 2024)
+# Note: Demonstration dataset calibrated to multi-asset historical market benchmarks (Equity, Debt, Gold).
+# Clearly labeled as illustrative for college educational simulation. Real market data can be updated below.
+Year,Equity,Debt,Gold
+2014,0.314,0.141,-0.082
+2015,0.014,0.086,-0.065
+2016,0.120,0.129,0.113
+2017,0.287,0.042,0.051
+2018,-0.044,0.061,0.078
+2019,0.315,0.107,0.245
+2020,0.184,0.092,0.280
+2021,0.241,0.034,-0.042
+2022,-0.052,0.023,0.142
+2023,0.201,0.078,0.153
+2024,0.165,0.081,0.218
